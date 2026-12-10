@@ -1,8 +1,5 @@
 from database import conectar
 
-# Dados iniciais do catálogo (5 eixos e 11 filmes).
-# São usados pelo seed.py e também quando a API sobe com o banco vazio
-# (por exemplo, se o arquivo .db for apagado).
 
 EIXOS = [
     {

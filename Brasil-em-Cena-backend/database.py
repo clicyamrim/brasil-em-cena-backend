@@ -5,8 +5,8 @@ ARQUIVO_BANCO = "brasil_em_cena.db"
 
 def conectar():
     conexao = sqlite3.connect(ARQUIVO_BANCO, check_same_thread=False)
-    conexao.row_factory = sqlite3.Row  # cada linha funciona como um dicionário
-    conexao.execute("PRAGMA foreign_keys = ON")  # o SQLite passa a respeitar o REFERENCES
+    conexao.row_factory = sqlite3.Row 
+    conexao.execute("PRAGMA foreign_keys = ON")  
     return conexao
 
 
@@ -33,8 +33,6 @@ def criar_tabelas():
         )
     """)
 
-    # Os textos de contextualização e de repertório do ENEM ficam aqui, no filme,
-    # porque a API e o front usam um texto por filme (e não um por eixo).
     conexao.execute("""
         CREATE TABLE IF NOT EXISTS filmes (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -51,7 +49,6 @@ def criar_tabelas():
         )
     """)
 
-    # Relação N:N entre filmes e eixos
     conexao.execute("""
         CREATE TABLE IF NOT EXISTS filme_eixos (
             filme_id INTEGER NOT NULL,

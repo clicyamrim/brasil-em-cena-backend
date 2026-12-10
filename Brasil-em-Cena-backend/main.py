@@ -26,10 +26,9 @@ app.add_middleware(
 )
 
 criar_tabelas()
-popular_catalogo_se_vazio()  # se o banco estiver vazio, recria os eixos e os filmes
+popular_catalogo_se_vazio() 
 
 
-# O front lê o campo "erro" da resposta. O "detail" continua existindo para o /docs.
 @app.exception_handler(StarletteHTTPException)
 async def tratar_erro_http(request, exc: StarletteHTTPException):
     mensagem = exc.detail

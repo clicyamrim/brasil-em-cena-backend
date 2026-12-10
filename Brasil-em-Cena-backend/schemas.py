@@ -8,11 +8,6 @@ Texto = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 EMAIL_VALIDO = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
-
-# ---------- Usuários ----------
-
-
-# O que o visitante manda para criar a conta (o tipo nunca vem do corpo)
 class UsuarioCreate(BaseModel):
     nome: Texto
     email: str
@@ -27,7 +22,6 @@ class UsuarioCreate(BaseModel):
         return valor
 
 
-# O que a API devolve: nunca a senha nem o hash
 class UsuarioRead(BaseModel):
     id: int
     nome: str
@@ -35,7 +29,6 @@ class UsuarioRead(BaseModel):
     tipo: str
 
 
-# Login em JSON
 class LoginDados(BaseModel):
     email: Texto
     senha: str = Field(min_length=1)
@@ -46,7 +39,6 @@ class LoginDados(BaseModel):
         return valor.lower()
 
 
-# O que o usuário manda para trocar o próprio nome
 class UsuarioAtualizar(BaseModel):
     nome: Texto
 
@@ -60,7 +52,7 @@ class LoginResposta(BaseModel):
     mensagem: str
     access_token: str
     token_type: str
-    token: str  # o mesmo valor de access_token; o front lê "dados.token"
+    token: str  
     usuario: UsuarioRead
 
 
@@ -68,15 +60,9 @@ class UsuarioAtualizadoResposta(BaseModel):
     mensagem: str
     usuario: UsuarioRead
 
-
-# ---------- Eixos e filmes ----------
-
-
-# Slug: só letras minúsculas, números e hífens (ex.: "vidas-secas")
 Slug = Annotated[str, Field(min_length=1, max_length=100, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")]
 
 
-# O que o admin manda para cadastrar ou editar um eixo
 class EixoCreate(BaseModel):
     slug: Slug
     nome: Texto
@@ -90,7 +76,6 @@ class EixoRead(BaseModel):
     descricao: str
 
 
-# O que o admin manda para cadastrar ou editar um filme
 class FilmeCreate(BaseModel):
     slug: Slug
     titulo: Texto
@@ -100,7 +85,7 @@ class FilmeCreate(BaseModel):
     sinopse: str = ""
     contexto_geografico: str = ""
     repertorio_enem: str = ""
-    eixos: list[str] = []  # slugs dos eixos do filme
+    eixos: list[str] = [] 
 
 
 class FilmeRead(BaseModel):
@@ -109,17 +94,13 @@ class FilmeRead(BaseModel):
     titulo: str
     ano: int | None
     direcao: str | None
-    eixos: list[str]  # slugs dos eixos, na ordem do catálogo
+    eixos: list[str]  
     poster: str | None
     sinopse: str
     contexto_geografico: str
     repertorio_enem: str
 
 
-# ---------- Sugestões ----------
-
-
-# O que o usuário logado manda (o autor vem do token, nunca do corpo)
 class SugestaoCreate(BaseModel):
     titulo_filme: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
     eixo: str | None = None
@@ -128,7 +109,6 @@ class SugestaoCreate(BaseModel):
     @field_validator("eixo")
     @classmethod
     def eixo_vazio_vira_none(cls, valor: str | None) -> str | None:
-        # o front manda "" quando a pessoa escolhe "Não sei / outro"
         if valor is None:
             return None
         return valor.strip() or None
@@ -152,6 +132,5 @@ class SugestaoEnviadaResposta(BaseModel):
     sugestao: SugestaoRead
 
 
-# O admin aprova ou recusa uma sugestão
 class SugestaoStatus(BaseModel):
     status: Literal["pendente", "aprovada", "recusada"]

@@ -1,9 +1,6 @@
 def mensagem_do_erro(erro: dict) -> str:
-    """Transforma um erro de validação do Pydantic em uma frase em português.
-
-    O front mostra o campo "erro" da resposta, então ele precisa ser legível.
-    """
-    # loc vem como ("body", "campo"): descartamos o "body"
+  
+    
     campo = ".".join(str(parte) for parte in erro["loc"][1:]) or "corpo"
     tipo = erro["type"]
     contexto = erro.get("ctx") or {}

@@ -18,7 +18,6 @@ def cadastrar_usuario(dados: UsuarioCreate, db: Connection = Depends(get_db)):
     if existente is not None:
         raise HTTPException(status_code=409, detail="Este email já está cadastrado.")
 
-    # o banco guarda só o hash, nunca a senha; o tipo fica 'usuario' (padrão do banco)
     cursor = db.execute(
         "INSERT INTO usuarios (nome, email, senha_hash) VALUES (?, ?, ?)",
         (dados.nome, dados.email, gerar_hash(dados.senha)),
@@ -35,7 +34,6 @@ def cadastrar_usuario(dados: UsuarioCreate, db: Connection = Depends(get_db)):
 def login(dados: LoginDados, db: Connection = Depends(get_db)):
     linha = db.execute("SELECT * FROM usuarios WHERE email = ?", (dados.email,)).fetchone()
 
-    # a mesma mensagem para e-mail que não existe e para senha errada
     if linha is None or not verificar_senha(dados.senha, linha["senha_hash"]):
         raise HTTPException(status_code=401, detail="Email ou senha incorretos.")
 
