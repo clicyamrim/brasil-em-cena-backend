@@ -16,7 +16,7 @@ load_dotenv()
 
 app = FastAPI(title="Brasil em Cena")
 
-origens = os.getenv("ORIGENS_CORS", "http://localhost:5173").split(",")
+origens = os.getenv("ORIGENS_CORS", "https://brasil-em-cena.vercel.app").split(",")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origem.strip() for origem in origens],
